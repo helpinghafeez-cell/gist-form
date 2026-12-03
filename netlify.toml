@@ -1,0 +1,11 @@
+# The app lives in the gist-form-main/ subfolder of this repository.
+# Netlify uses it as the base directory, then also reads
+# gist-form-main/netlify.toml (Functions, redirects, rate limits).
+[build]
+  base = "gist-form-main"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"

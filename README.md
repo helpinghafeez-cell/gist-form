@@ -1,8 +1,7 @@
 # GIST Scholarship Program 2026 — Registration Portal
 
 A responsive scholarship registration portal deployed on Netlify. Applicant
-records and payment receipts are stored privately in **Netlify Blobs**
-privately in **Netlify Blobs**.
+records and payment receipts are stored privately in **Netlify Blobs**.
 
 ## Included
 
@@ -18,11 +17,11 @@ privately in **Netlify Blobs**.
 
 ## Netlify architecture
 
-- The netlify/database/migrations directory defines the PostgreSQL schema.
-  Netlify applies pending migrations before publishing a production deploy.
+- The project lives at the repository root so Netlify finds netlify.toml,
+  runs the Vite build and publishes the dist folder.
 - server/register.ts validates and writes applicant records to private Netlify Blobs.
 - netlify/functions/register.ts stores each payment receipt in the private
-  payment-receipts Blob store, then inserts the matching record.
+  payment-receipts Blob store, then saves the matching record.
 - Admin routes verify a signed, HTTP-only session before returning applicant
   data, receipts or CSV exports.
 
@@ -48,7 +47,7 @@ private. Generate the session secret with: openssl rand -hex 32
 
 1. Import hafeezullahjamro/gist-form into Netlify.
 2. Netlify reads netlify.toml, installs dependencies, builds dist, bundles the
-   Functions and applies the database migration.
+   Functions.
 3. Set the environment variables above.
 4. Trigger a production deploy.
 5. Open /api/register. A ready deployment returns JSON containing
